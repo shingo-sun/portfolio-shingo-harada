@@ -1,0 +1,4 @@
+.vercel
+.env*
+deploy.command.bak-*
+deploy.command

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<title>Shingo Harada — Product Manager / Designer / Portfolio</title>
+<meta name="description" content="原田 晋伍 / Product Manager / Designer。不動産・建設業界向けAIプロダクトを 50+ 件構築。">
+<style>
+/* ── Shared design tokens ───────────────────────────────────── */
+:root{
+  --bg: #FFFFFF;
+  --bg-1: #FBFBFD;
+  --bg-2: #F5F5F7;
+  --bg-3: #EBEBF0;
+  --text: #1D1D1F;
+  --text-dim: #515154;
+  --text-mute: #86868B;
+  --line: rgba(0,0,0,0.08);
+  --line-strong: rgba(0,0,0,0.15);
+  --accent: #FF7A33;
+  --accent-soft: #FFAA66;
+  --accent-glow: rgba(255,122,51,0.18);
+
+  --new-bg: #FF3B30;
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --container: 1100px;
+  --section-pad: 100px;
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+html,body{ overflow-x:clip; max-width:100vw }
+[hidden]{ display:none !important }
+html{ scroll-behavior:smooth }
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:1rem;
+  line-height:1.6;
+  letter-spacing:-0.005em;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"kern","liga";
+  padding:0 0 env(safe-area-inset-bottom);
+}
+
+.container{ max-width:var(--container); margin:0 auto; padding:0 24px }
+section{ padding: var(--section-pad) 0 }
+a{ color:inherit; text-decoration:none }
+img{ max-width:100%; display:block }
+
+h1,h2,h3{
+  margin:0;
+  font-weight:600;
+  letter-spacing:-0.025em;
+  line-height:1.15;
+  color:var(--text);
+}
+h1{ font-size:clamp(2.25rem,5.5vw,4rem); letter-spacing:-0.035em; line-height:1.1 }
+h2{ font-size:clamp(2rem,4.5vw,3.25rem); font-weight:600 }
+h3{ font-size:1.375rem; font-weight:600; letter-spacing:-0.02em }
+p{ margin:0 0 1em; color:var(--text-dim); line-height:1.7 }
+strong{ font-weight:600; color:var(--text) }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.6875rem;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:24px; height:1px;
+  background:var(--accent);
+}
+
+/* ── Nav (shared) ───────────────────────────────────────────── */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:14px 24px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid transparent;
+  transition: border-color .3s;
+}
+.nav.scrolled{ border-bottom-color:var(--line) }
+.nav-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  color:var(--text);
+}
+.brand-mark{
+  width:36px; height:36px;
+  border-radius:50%;
+  background:#000000 center/cover no-repeat url("/img/logo.png");
+  display:inline-block;
+  flex-shrink:0;
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.15 }
+.brand-name{ font-size:0.9375rem; font-weight:600; letter-spacing:-0.005em }
+.brand-role{ font-size:0.6875rem; font-weight:500; color:var(--text-mute); letter-spacing:0.04em }
+
+.nav-links{
+  display:flex; gap:32px; align-items:center;
+  font-size:0.9375rem;
+  font-weight:500;
+  color:var(--text-dim);
+}
+.nav-links a{
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-links a:hover{ color:var(--text) }
+
+body[data-page="about"]    .nav-links a[data-page="about"],
+body[data-page="home"]     .nav-links a[data-page="about"],
+body[data-page="software"] .nav-links a[data-page="software"],
+body[data-page="hardware"] .nav-links a[data-page="hardware"],
+body[data-page="philosophy"]  .nav-links a[data-page="philosophy"]{
+  color:var(--text);
+  border-bottom-color:var(--text);
+}
+
+.nav-icon{
+  width:40px; height:40px;
+  border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--text-dim);
+  border:1px solid var(--line);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.nav-icon:hover{ color:var(--accent); border-color:var(--accent); background:var(--bg-1) }
+.nav-social{ display:flex; align-items:center; gap:8px }
+.lang-toggle{ height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--text-dim); font-family:inherit; font-size:0.8125rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; white-space:nowrap; transition: color .2s, border-color .2s, background .2s; -webkit-tap-highlight-color:transparent }
+.lang-toggle:hover{ color:var(--accent); border-color:var(--accent); background:var(--bg-1) }
+
+@media (max-width:767px){
+  .nav{ padding:12px 16px }
+  .nav-inner{ gap:10px }
+  .nav-links{ gap:11px; font-size:0.6875rem; letter-spacing:0 }
+  .brand-text{ display:none }
+  .nav-social{ gap:6px }
+  .nav-social .nav-icon{ display:none }
+  .lang-toggle{ height:32px; padding:0 10px; font-size:0.6875rem }
+}
+
+/* ── Button system ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:0 26px;
+  height:48px;
+  background:var(--accent);
+  color:#FFFFFF;
+  border:none;
+  border-radius:980px;
+  font-family:inherit;
+  font-size:0.9375rem;
+  font-weight:600;
+  letter-spacing:-0.005em;
+  line-height:1;
+  cursor:pointer;
+  text-decoration:none;
+  transition:
+    background-color 240ms cubic-bezier(0.4,0,0.2,1),
+    transform 240ms cubic-bezier(0.4,0,0.2,1),
+    box-shadow 240ms cubic-bezier(0.4,0,0.2,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary:hover{
+  background:var(--accent-soft);
+  transform:translateY(-1px);
+  box-shadow:0 8px 24px -8px var(--accent-glow), 0 0 0 4px var(--accent-glow);
+}
+.btn-primary:active{ transform:translateY(0); transition-duration:80ms }
+.btn-primary .arrow{ width:14px; height:14px; transition: transform 240ms cubic-bezier(0.4,0,0.2,1) }
+.btn-primary:hover .arrow{ transform:translateX(3px) }
+
+.btn-outline{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:0 24px;
+  height:48px;
+  border:1px solid var(--line-strong);
+  border-radius:980px;
+  background:transparent;
+  color:var(--text);
+  font-family:inherit;
+  font-size:0.9375rem;
+  font-weight:500;
+  letter-spacing:-0.005em;
+  cursor:pointer;
+  text-decoration:none;
+  transition: all 240ms cubic-bezier(0.4,0,0.2,1);
+}
+.btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-1px);
+}
+.btn-outline .arrow{ transition: transform 240ms cubic-bezier(0.4,0,0.2,1) }
+.btn-outline:hover .arrow{ transform:translateX(3px) }
+
+/* ── Hero (cover) ───────────────────────────────────────────── */
+.hero-cover{
+  padding-top:140px;
+  padding-bottom:80px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #FFFFFF 0px, #FFFFFF 220px, rgba(255,255,255,0) 580px);
+}
+/* Naomi-style vibrant gradient blob — behind content, not around photo */
+.hero-cover .gradient-blob.vibrant{
+  position: absolute;
+  top: 30%;
+  right: -240px;
+  transform: translateY(-30%);
+  width: 760px;
+  height: 760px;
+  border-radius: 50% 60% 55% 45% / 55% 45% 60% 50%;
+  background:
+    radial-gradient(circle at 28% 32%, #FF3FA4 0%, transparent 42%),
+    radial-gradient(circle at 70% 22%, #7A2BFF 0%, transparent 48%),
+    radial-gradient(circle at 75% 78%, #3F8BFF 0%, transparent 50%),
+    radial-gradient(circle at 30% 75%, #FFB833 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #FF6B2B 0%, transparent 60%);
+  filter: blur(56px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  animation: cover-blob-morph 22s ease-in-out infinite alternate;
+}
+@keyframes cover-blob-morph{
+  0%   { border-radius:50% 60% 55% 45% / 55% 45% 60% 50%; transform: translateY(-30%) rotate(0deg) scale(1) }
+  33%  { border-radius:60% 40% 48% 52% / 55% 45% 60% 40%; transform: translateY(-28%) rotate(10deg) scale(1.08) }
+  66%  { border-radius:42% 58% 52% 48% / 60% 40% 55% 45%; transform: translateY(-32%) rotate(-6deg) scale(0.96) }
+  100% { border-radius:55% 45% 60% 40% / 50% 55% 45% 60%; transform: translateY(-30%) rotate(5deg) scale(1.04) }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-cover .gradient-blob.vibrant{ animation:none }
+}
+.hero-cover .container{ position: relative; z-index: 1 }
+@media (max-width: 900px){
+  .hero-cover .gradient-blob.vibrant{
+    width: 520px;
+    height: 520px;
+    right: -200px;
+    opacity: 0.35;
+  }
+}
+@media (max-width: 600px){
+  .hero-cover .gradient-blob.vibrant{
+    width: 420px;
+    height: 420px;
+    top: 80px;
+    right: -160px;
+    transform: none;
+    opacity: 0.3;
+  }
+}
+.hero-cover-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap:64px;
+  align-items:center;
+  margin-bottom:96px;
+}
+.hero-name{
+  display:inline-flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 0 24px;
+  padding-bottom:6px;
+  border-bottom:2px solid var(--accent);
+  font-size:clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight:700;
+  letter-spacing:-0.015em;
+  color:var(--accent);
+  line-height:1.2;
+}
+.hero-name-en{
+  font-size:0.875rem;
+  font-weight:500;
+  color:var(--text-mute);
+  letter-spacing:0.04em;
+}
+.hero-cover-text h1{
+  margin-bottom:24px;
+  font-size:clamp(2.25rem, 5.5vw, 4rem);
+  font-weight:600;
+  letter-spacing:-0.035em;
+  line-height:1.1;
+}
+.hero-cover-sub{
+  font-size:1.0625rem;
+  color:var(--text-dim);
+  line-height:1.6;
+  margin:0;
+}
+.hero-cover-photo{
+  width:100%;
+  max-width:340px;
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  margin-left:auto;
+}
+.hero-cover-photo img{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-cover-photo-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.hero-cover-photo-wrap .hero-cover-photo{ margin:0 }
+.hero-cover-photo-wrap .hero-name{ margin:0 }
+
+.hero-bio{
+  max-width:780px;
+  padding:48px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-bottom:48px;
+}
+.bio-label{
+  font-size:0.6875rem;
+  font-weight:600;
+  letter-spacing:0.18em;
+  color:var(--text-mute);
+  margin-bottom:16px;
+}
+.hero-bio p{
+  font-size:1.0625rem;
+  color:var(--text-dim);
+  line-height:1.8;
+  margin:0;
+}
+
+.hero-stats{
+  display:flex;
+  gap:64px;
+  padding:32px 0;
+  margin-bottom:48px;
+  flex-wrap:wrap;
+}
+.stat-item .num{
+  font-size:2.5rem;
+  font-weight:600;
+  letter-spacing:-0.03em;
+  line-height:1;
+  color:var(--accent);
+}
+.stat-item .label{
+  font-size:0.6875rem;
+  font-weight:500;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--text-mute);
+  margin-top:10px;
+}
+
+.hero-cta-row{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+@media (max-width:900px){
+  .hero-cover-grid{
+    grid-template-columns:1fr;
+    gap:48px;
+    margin-bottom:64px;
+  }
+  .hero-cover-photo{ max-width:300px; margin:0 auto }
+  .hero-stats{ gap:32px }
+  .stat-item .num{ font-size:2rem }
+}
+@media (max-width:520px){
+  .hero-cta-row{ flex-direction:column; align-items:stretch }
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-outline{ width:100%; justify-content:center }
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+footer{
+  background:var(--bg);
+  color:var(--text-mute);
+  padding:32px 24px 48px;
+  font-size:0.8125rem;
+  border-top:1px solid var(--line);
+}
+.foot-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:16px; flex-wrap:wrap;
+}
+.foot-copy{ display:flex; align-items:center; gap:8px }
+.foot-copy .dot{
+  width:3px; height:3px; border-radius:50%; background:var(--text-mute);
+  display:inline-block;
+}
+.foot-links{ display:flex; gap:20px }
+.foot-links a{ color:var(--text-dim); transition:color .2s }
+.foot-links a:hover{ color:var(--accent) }
+
+/* ── Reveal animation ──────────────────────────────────────── */
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.in{ opacity:1; transform:translateY(0) }
+.reveal-blur{
+  opacity:0;
+  transform:translateY(20px);
+  filter:blur(12px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1),
+              transform .9s cubic-bezier(.2,.7,.2,1),
+              filter .9s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity, transform, filter;
+}
+.reveal-blur.in{ opacity:1; transform:translateY(0); filter:blur(0) }
+@media (prefers-reduced-motion: reduce){
+  .reveal-blur{ opacity:1; transform:none; filter:none; transition:none }
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none }
+  html{ scroll-behavior:auto }
+}
+
+@media (max-width:767px){
+  :root{ --section-pad: 72px }
+  .container{ padding:0 22px }
+  .nav{ padding:12px 18px }
+  footer{ padding:32px 22px 40px }
+}
+
+/* ── Career timeline ─────────────────────────────────────────── */
+.career{
+  background:var(--bg-1);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.sec-head{ max-width:680px; margin-bottom:56px }
+.sec-head h2{ margin-bottom:16px }
+.sec-lead{
+  font-size:1rem;
+  color:var(--text-dim);
+  line-height:1.7;
+  margin:0;
+}
+.timeline{ max-width:880px; margin:0 auto }
+.t-row{
+  display:grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap:48px;
+  padding:32px 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.t-row:last-child{ border-bottom:none }
+.t-year{
+  font-size:0.8125rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--accent);
+  padding-top:8px;
+}
+.t-body h3{
+  font-size:1.25rem;
+  font-weight:600;
+  letter-spacing:-0.02em;
+  color:var(--text);
+  margin-bottom:4px;
+}
+.t-role{
+  font-size:0.8125rem;
+  font-weight:500;
+  letter-spacing:0.02em;
+  color:var(--text-mute);
+  margin:0 0 12px;
+}
+.t-body p:not(.t-role){
+  font-size:0.9375rem;
+  line-height:1.7;
+  color:var(--text-dim);
+  margin:0;
+}
+
+.creds{
+  margin-top:64px;
+  padding:48px 40px;
+  background:linear-gradient(135deg, #F5F5F7 0%, #ECECF0 100%);
+  border:1px solid var(--line);
+  border-radius:36px;
+}
+/* Atelier hut card — same frame size as .creds, contains a single photo */
+.atelier{
+  margin-top:64px;
+  padding:48px 40px;
+  background:linear-gradient(135deg, #F5F5F7 0%, #ECECF0 100%);
+  border:1px solid var(--line);
+  border-radius:36px;
+}
+.atelier-head{ margin-bottom:32px }
+.atelier-head .eyebrow{ margin-bottom:12px }
+.atelier-head h2{ font-size:clamp(1.5rem, 3vw, 2rem); letter-spacing:-0.025em }
+.atelier-photo{
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.atelier-photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+}
+@media (max-width:640px){
+  .atelier{ padding:32px 24px; border-radius:24px }
+  .atelier-photo{ border-radius:16px }
+}
+.creds-head{ margin-bottom:32px }
+.creds-head .eyebrow{ margin-bottom:12px }
+.creds-head h2{ font-size:clamp(1.5rem, 3vw, 2rem); letter-spacing:-0.025em }
+.creds-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:32px 40px;
+}
+.cred-label{
+  font-size:0.6875rem;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+.cred-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.cred-list li{
+  font-size:0.9375rem;
+  color:var(--text);
+  padding:8px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  border-bottom:1px solid var(--line);
+}
+.cred-list li:last-child{ border-bottom:none }
+.cred-year{
+  font-size:0.75rem;
+  font-weight:500;
+  color:var(--text-mute);
+  letter-spacing:0.04em;
+  white-space:nowrap;
+}
+.career-cta{ margin-top:48px; text-align:center }
+
+/* Skills section */
+.skills{
+  margin-top:64px;
+  padding:48px 40px;
+  border-radius:36px;
+  background:linear-gradient(135deg, #F5F5F7 0%, #ECECF0 100%);
+  border:1px solid var(--line);
+}
+.skills-head{ margin-bottom:32px }
+.skills-head .eyebrow{ margin-bottom:12px }
+.skills-head h2{ font-size:clamp(1.5rem, 3vw, 2rem); letter-spacing:-0.025em }
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:32px 40px;
+}
+.skill-col{ display:flex; flex-direction:column; gap:10px; min-width:0 }
+.skill-label{
+  font-size:0.6875rem;
+  font-weight:700;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.skill-list{
+  list-style:none;
+  padding:0; margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.skill-list li{
+  font-size:0.9375rem;
+  color:var(--text);
+  font-weight:500;
+  line-height:1.5;
+}
+@media (max-width:900px){
+  .skills-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:28px }
+}
+@media (max-width:600px){
+  .skills{ padding:36px 24px; border-radius:28px }
+  .skills-grid{ grid-template-columns:1fr; gap:24px }
+}
+
+@media (max-width:767px){
+  .t-row{
+    grid-template-columns: 1fr;
+    gap:12px;
+    padding:24px 0;
+  }
+  .t-year{ font-size:0.75rem; padding-top:0 }
+  .creds{
+    padding:36px 24px;
+    border-radius:28px;
+  }
+  .creds-grid{
+    grid-template-columns: 1fr;
+    gap:28px;
+  }
+}
+
+.gradient-blob.vibrant{ display:none !important }
+/* ── Page-wide fixed background gradient (scroll-persistent, edge-fade) ─── */
+.page-bg{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-bg-blob{
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  background:
+    radial-gradient(60% 50% at 78% 22%, rgba(255,63,164,0.95) 0%, rgba(255,63,164,0) 75%),
+    radial-gradient(55% 50% at 18% 28%, rgba(122,43,255,0.80) 0%, rgba(122,43,255,0) 75%),
+    radial-gradient(60% 55% at 80% 78%, rgba(63,139,255,0.70) 0%, rgba(63,139,255,0) 75%),
+    radial-gradient(55% 55% at 22% 78%, rgba(255,184,51,0.75) 0%, rgba(255,184,51,0) 75%),
+    radial-gradient(70% 60% at 50% 50%, rgba(255,107,43,0.55) 0%, rgba(255,107,43,0) 80%);
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: page-bg-blob-morph 26s ease-in-out infinite alternate;
+  -webkit-mask-image:
+    radial-gradient(80% 80% at 50% 50%, #000 50%, transparent 100%);
+          mask-image:
+    radial-gradient(80% 80% at 50% 50%, #000 50%, transparent 100%);
+}
+@keyframes page-bg-blob-morph{
+  0%   { transform: rotate(0deg) scale(1)    translate(0, 0) }
+  33%  { transform: rotate(8deg) scale(1.05) translate(2%, -1%) }
+  66%  { transform: rotate(-6deg) scale(0.97) translate(-2%, 2%) }
+  100% { transform: rotate(4deg) scale(1.03) translate(1%, -1%) }
+}
+@media (prefers-reduced-motion: reduce){ .page-bg-blob{ animation:none } }
+@media (max-width: 900px){
+  .page-bg-blob{ opacity: 0.50; filter: blur(70px) }
+}
+@media (max-width: 600px){
+  .page-bg-blob{ opacity: 0.45; filter: blur(60px) }
+}
+
+/* Ensure all section content sits above the fixed bg */
+.nav, header, main, section, footer { position: relative; z-index: 1 }
+
+
+/* ── Text Reveal Animation (GO-style char-by-char rise) ─────── */
+.text-reveal{
+  /* Wrapper: the script will populate it with .text-reveal-line spans */
+  display: block;
+  visibility: hidden;
+}
+.text-reveal.text-reveal-ready{
+  visibility: visible;
+}
+.text-reveal-line{
+  display: block;
+  overflow: hidden;
+  line-height: inherit;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em; /* keep original line spacing */
+}
+.text-reveal-char{
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.text-reveal-char.is-space{ width: 0.25em; pointer-events:none }
+.text-reveal.is-revealed .text-reveal-char{
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce){
+  .text-reveal{ visibility: visible }
+  .text-reveal-char{
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+</style>
+</head>
+<body data-page="home">
+<div class="page-bg" aria-hidden="true"><div class="page-bg-blob"></div></div>
+
+<!-- Nav (shared) -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <div class="brand-name">Shingo Harada</div>
+        <div class="brand-role">Product Manager / Designer</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" data-page="about">ABOUT</a>
+      <a href="/philosophy" data-page="philosophy">PHILOSOPHY</a>
+      <a href="/software" data-page="software">SOFTWARE</a>
+      <a href="/hardware" data-page="hardware">HARDWARE</a>
+    </nav>
+    <div class="nav-social">
+      <button class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      <a href="https://www.linkedin.com/in/%E6%99%8B%E4%BC%8D-%E5%8E%9F%E7%94%B0-29461b31a/" target="_blank" rel="noopener" class="nav-icon" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+    </a>
+      <a href="https://www.instagram.com/su_nshine9355?utm_source=qr" target="_blank" rel="noopener" class="nav-icon" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero (cover, Naomi-style with vibrant gradient blob) -->
+<section class="hero-cover">
+  <div class="gradient-blob vibrant" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-cover-grid">
+      <div class="hero-cover-text reveal">
+        <h1 class="reveal-blur" data-en="Software and hardware.<br>Beyond the boundaries,<br>designing the whole<br>product, end to end.">ソフトもハードも。<br>境界を越えて、<br>プロダクト全体を<br>一気通貫でデザイン</h1>
+        <p class="hero-cover-sub">Based in Japan.<br>Product Manager / Designer.</p>
+      </div>
+      <div class="hero-cover-photo-wrap reveal">
+        <div class="hero-cover-photo">
+          <img src="/img/harada.jpg" alt="Shingo Harada portrait" loading="eager">
+        </div>
+        <p class="hero-name" data-en="Shingo Harada <span class='hero-name-en'>/ 原田 晋伍</span>">原田 晋伍 <span class="hero-name-en">/ Shingo Harada</span></p>
+      </div>
+    </div>
+
+    <div class="hero-bio reveal">
+      <div class="bio-label">BIO</div>
+      <p data-en="From architecture to product, I have worked in making things across every scale. In construction and manufacturing tech, I embody a rare blend of &quot;domain × technology.&quot; My strength is real, on-site experience spanning business, development, construction and sales.">建築デザインからプロダクトデザインまで、スケールを越えてものづくりに携わってきた。建設業・製造業テックで希少な「ドメイン×テクノロジー」を体現。事業・開発・施工・営業まで現場で経験していることが自身の強み。</p>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="stat-item"><div class="num">50+</div><div class="label">Products</div></div>
+      <div class="stat-item"><div class="num">5+</div><div class="label">Company</div></div>
+      <div class="stat-item"><div class="num">20+</div><div class="label">Years in Design</div></div>
+    </div>
+
+    <div class="hero-cta-row reveal">
+      <a class="btn-primary" href="/software">
+        View Software
+        <svg class="arrow" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8"/><path d="M7.5 3.5L11 7l-3.5 3.5"/></svg>
+      </a>
+      <a class="btn-outline" href="/hardware">
+        View Hardware
+        <svg class="arrow" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8"/><path d="M7.5 3.5L11 7l-3.5 3.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Career timeline (CV 反映版) -->
+<section class="career" id="career">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Career</span>
+      <h2 class="reveal-blur" data-en="Career">これまでの経歴</h2>
+      <p class="sec-lead" data-en="Over 20 years across the real estate, construction and manufacturing fields. As a designer I have deepened hands-on practice while leading new-business development at startups — running both wheels at once.">不動産・建設・製造業の現場領域を横断する 20 年以上のキャリア。デザイナーとして現場実務を深めながら、スタートアップで新規事業開発を主導する「両輪」を回してきました。</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="t-row">
+        <div class="t-year" data-en="2024 — Present">2024 — 現在</div>
+        <div class="t-body">
+          <h3 data-en="Synesthesias Inc. (University of Tokyo startup)">シナスタジア株式会社（東京大学発スタートアップ）</h3>
+          <p class="t-role" data-en="Head of New Business Planning (contract / side role)">新規事業企画部 部長（業務委託・副業）</p>
+          <p data-en="Led PdM/PM for SaaS products in construction & real estate DX. Drove the business foundation end to end — hiring strategy, KPI design, IP strategy and public grants. Built ~60 products grounded in architecture & real estate domain knowledge. Raised 100M JPY via NEDO SBIR (Phase 2); patented AI housing-damage assessment.">建設・不動産 DX 向け SaaS プロダクトの PdM／PM を統括。事業基盤として採用戦略・KPI 設計・知財戦略・公的助成金獲得まで包括的に主導。建築・不動産のドメイン知識を反映し約 60 本のプロダクトを開発。NEDO SBIR 推進プログラム 1 億円調達（フェーズ 2）、AI 住家被害判定の特許取得。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year" data-en="2022 — Present">2022 — 現在</div>
+        <div class="t-body">
+          <h3 data-en="Panasonic Corporation">パナソニック株式会社</h3>
+          <p class="t-role" data-en="Design Center, Senior Staff (full-time)">デザインセンター 主務（正社員）</p>
+          <p data-en="Led UI/UX and product design for housing equipment & building materials. Fused spatial and engineering design to advance products that balance better UX with lower production cost. Drove the world-first organic-glass FreeBlend toilet and the toilet-space design for Panasonic's Expo 2025 Osaka pavilion.">住宅設備・建材のUIUXおよびプロダクトデザインを統括。空間設計と工学設計を融合させ、UX 向上と製造コスト最適化を両立するプロダクトデザインを推進。世界初の有機ガラス系新素材フリーブレンド工法によるトイレ開発、大阪万博パナソニックパビリオンのトイレ空間デザイン推進。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year">2016 — 2022</div>
+        <div class="t-body">
+          <h3 data-en="Takamatsu Construction Co., Ltd.">高松建設株式会社</h3>
+          <p class="t-role" data-en="Osaka HQ, Design Division, Section Manager (full-time)">大阪本店 設計本部 課長（正社員）</p>
+          <p data-en="Managed large-scale building projects end to end — schematic design, detailed design and construction supervision. Worked on the Kusatsu Civic Exchange Center, Nippon Bulk Yakuhin HQ and Osaka Kosei Shinkin Bank branches. Won 1st place at the company-wide technical staff awards for a construction-DX solution (2020).">大規模建築プロジェクトの基本設計から実施設計、施工監理までの一貫プロセスを管理。草津市民交流センター、日本バルク薬品本社ビル、大阪厚生信用金庫各支店等を担当。建設DXソリューションにより社内技術系社員合同発表会 第1回最優秀賞（2020）。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year">2013 — 2016</div>
+        <div class="t-body">
+          <h3 data-en="Toki Architectural Design Office">有限会社 土岐建築デザイン事務所</h3>
+          <p class="t-role" data-en="Staff (full-time)">一般社員（正社員）</p>
+          <p data-en="Handled design and supervision end to end for houses, apartments and shops — client negotiation, concept, detailed design, contractor selection and budgeting. Won the Okayama City Landscape & Community Design Award (2016).">個人住宅・集合住宅・店舗の設計監理を一貫担当。顧客との折衝、コンセプト立案、詳細設計、施工会社選定、予算管理まで全工程を担当。岡山市景観まちづくり賞を受賞（2016）。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year">2008 — 2013</div>
+        <div class="t-body">
+          <h3 data-en="Panasonic Electric Works Co., Ltd.">パナソニック電工株式会社</h3>
+          <p class="t-role" data-en="Design Center, Housing & Building Design Group (full-time)">デザインセンター 住建デザイングループ（正社員）</p>
+          <p data-en="Led product design for system kitchens, bathrooms and toilets. Co-developed the tankless toilet &quot;ALAUNO&quot; with world-renowned designer Naoto Fukasawa. Developed a design methodology through joint research with Politecnico di Milano. Won the Panasonic President's Award (2014).">システムキッチン・バスルーム・トイレの商品デザイン開発を担当。世界的なデザイナーの深澤直人氏と共同でタンクレストイレ「ALAUNO（アラウーノ）」開発。ミラノ工科大学との共同研究によるデザイン方法論の開発。パナソニック社長賞を受賞（2014）。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year">2006</div>
+        <div class="t-body">
+          <h3 data-en="Spaced Out Architecture Studio (London)">Spaced Out Architecture Studio（ロンドン）</h3>
+          <p class="t-role" data-en="Contract (Internship)">業務委託（インターンシップ）</p>
+          <p data-en="Joined design and supervision work for houses, shops and office buildings — Britton Street Residential, Small Office and housing-equipment design — spanning architecture to furniture design.">個人住宅・店舗・オフィスビルの設計監理業務に参画。Britton Street Residential、Small Office、住宅設備デザインなど、建築デザインから家具デザインまでを横断的に担当。</p>
+        </div>
+      </div>
+
+      <div class="t-row">
+        <div class="t-year">2003 — 2008</div>
+        <div class="t-body">
+          <h3 data-en="Okayama Prefectural University, Faculty of Design">岡山県立大学 デザイン学部</h3>
+          <p class="t-role" data-en="Product / Spatial Design">プロダクト / 空間デザイン</p>
+          <p data-en="Studied across spatial, product and UI/UX design with design at the core. Awarded at the Koizumi International Student Lighting Design Competition (2004).">デザインを軸に、空間・プロダクト・UIUX を横断的に学ぶ。在学中、コイズミ国際学生照明デザインコンペティション 入賞（2004）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills reveal">
+      <div class="skills-head">
+        <span class="eyebrow">Skills</span>
+        <h2 data-en="Expertise & Tools">専門領域とツール</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-col">
+          <div class="skill-label">Core Skills</div>
+          <ul class="skill-list">
+            <li data-en="New business development (0→1)">新規事業開発（0→1）</li>
+            <li data-en="Architectural design & site supervision">建築設計・現場監理</li>
+            <li data-en="Design across spaces, products & UI/UX">デザイン全般（空間・製品・UI/UX）</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-label">Domain</div>
+          <ul class="skill-list">
+            <li data-en="Construction &amp; Real Estate">建設業・不動産業</li>
+            <li data-en="Manufacturing">製造業</li>
+            <li data-en="Government &amp; Public Sector">行政・官公庁</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-label">CAD / BIM / 3DCG</div>
+          <ul class="skill-list">
+            <li>VectorWorks ／ SolidWorks</li>
+            <li>ArchiCAD（BIM）</li>
+            <li>Rhinoceros</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-label">Design Tools</div>
+          <ul class="skill-list">
+            <li>Illustrator ／ Photoshop</li>
+            <li>Figma ／ Canva</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-label">Software</div>
+          <ul class="skill-list">
+            <li>Python ／ Java ／ HTML</li>
+            <li>Claude Code ／ VS Code ／ Xcode</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-label">Languages</div>
+          <ul class="skill-list">
+            <li data-en="Japanese (native)">日本語（ネイティブ）</li>
+            <li data-en="English (Business level)">英語（ビジネスレベル）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="creds reveal">
+      <div class="creds-head">
+        <span class="eyebrow">Credentials</span>
+        <h2 data-en="Credentials & Awards">資格と賞歴</h2>
+      </div>
+      <div class="creds-grid">
+        <div class="cred-col">
+          <div class="cred-label">Licenses</div>
+          <ul class="cred-list">
+            <li data-en="Disaster-Stricken Residential Land Risk Assessor <span class='cred-year'>2025</span>">被災宅地危険度判定士 <span class="cred-year">2025</span></li>
+            <li data-en="Supervising Architect <span class='cred-year'>2022</span>">管理建築士 <span class="cred-year">2022</span></li>
+            <li data-en="Second-Class Registered Architect <span class='cred-year'>2014</span>">二級建築士 <span class="cred-year">2014</span></li>
+            <li>TOEIC 745 <span class="cred-year">2011</span></li>
+          </ul>
+        </div>
+        <div class="cred-col">
+          <div class="cred-label">Awards & Achievements</div>
+          <ul class="cred-list">
+            <li data-en="Patent: AI housing-damage assessment <span class='cred-year'>2026</span>">AI 住家被害判定 特許取得 <span class="cred-year">2026</span></li>
+            <li data-en="NEDO SBIR program selection (100M JPY grant) <span class='cred-year'>2025</span>">NEDO SBIR 推進プログラム採用（補助金 1 億円）<span class="cred-year">2025</span></li>
+            <li data-en="1st place, company-wide technical staff awards <span class='cred-year'>2020</span>">社内技術系社員合同発表会 最優秀賞 <span class="cred-year">2020</span></li>
+            <li data-en="Kusatsu Civic Exchange Center — preferred negotiation rights <span class='cred-year'>2018</span>">草津市立市民総合交流センター 優先交渉権 <span class="cred-year">2018</span></li>
+            <li data-en="Okayama City Landscape &amp; Community Design Award <span class='cred-year'>2016</span>">岡山市景観まちづくり賞 <span class="cred-year">2016</span></li>
+            <li data-en="Panasonic President's Award (tankless toilet design) <span class='cred-year'>2014</span>">パナソニック社長賞（タンクレストイレデザイン開発）<span class="cred-year">2014</span></li>
+            <li data-en="Koizumi International Student Lighting Design Competition — award <span class='cred-year'>2004</span>">コイズミ国際学生照明デザインコンペティション 入賞 <span class="cred-year">2004</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lifestyle — Personal space snapshot -->
+    <div class="atelier reveal">
+      <div class="atelier-head">
+        <span class="eyebrow">Lifestyle</span>
+        <h2 data-en="Lifestyle">ライフスタイル</h2>
+      </div>
+      <div class="atelier-photo">
+        <img src="img/atelier-hut.jpg" alt="ライフスタイルの一場面 — 庭にある木造の小屋" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="career-cta reveal">
+      <a class="btn-outline" href="mailto:hs.project001@gmail.com">
+        Get in touch
+        <svg class="arrow" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8"/><path d="M7.5 3.5L11 7l-3.5 3.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-inner">
+    <span class="foot-copy">© 2026 Shingo Harada</span>
+    <div class="foot-links">
+      <a href="mailto:hs.project001@gmail.com">hs.project001@gmail.com</a>
+      <a href="https://www.linkedin.com/in/%E6%99%8B%E4%BC%8D-%E5%8E%9F%E7%94%B0-29461b31a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/su_nshine9355?utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 12) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal, .reveal-blur').forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-blur').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+/* Text reveal (GO-style): split target text into chars, stagger animation on scroll */
+(function(){
+  function splitTextReveal(el){
+    var html = el.innerHTML;
+    var lines = html.split(/<br\s*\/?>/i);
+    el.innerHTML = '';
+    var globalIndex = 0;
+    lines.forEach(function(lineHtml){
+      var line = document.createElement('span');
+      line.className = 'text-reveal-line';
+      // Strip HTML tags (keep text content only — these targets are plain text only)
+      var tmp = document.createElement('div');
+      tmp.innerHTML = lineHtml;
+      var text = tmp.textContent;
+      [].forEach.call(text, function(ch){
+        var span = document.createElement('span');
+        span.className = 'text-reveal-char';
+        if(ch === ' '){
+          span.classList.add('is-space');
+          span.innerHTML = '&nbsp;';
+        } else {
+          span.textContent = ch;
+        }
+        span.style.transitionDelay = (globalIndex * 24) + 'ms';
+        line.appendChild(span);
+        globalIndex++;
+      });
+      el.appendChild(line);
+    });
+    el.classList.add('text-reveal-ready');
+  }
+  function init(){
+    var targets = document.querySelectorAll('.text-reveal');
+    if(!targets.length) return;
+    targets.forEach(splitTextReveal);
+    if(!('IntersectionObserver' in window)){
+      targets.forEach(function(t){ t.classList.add('is-revealed'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* Language toggle (JA/EN) */
+(function(){
+  var KEY='site-lang';
+  function apply(lang){
+    document.documentElement.setAttribute('lang', lang==='en' ? 'en' : 'ja');
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(el.getAttribute('data-ja')===null){ el.setAttribute('data-ja', el.innerHTML); }
+      el.innerHTML = (lang==='en') ? el.getAttribute('data-en') : el.getAttribute('data-ja');
+    });
+    document.querySelectorAll('.lang-toggle').forEach(function(b){
+      b.textContent = (lang==='en') ? '日本語' : 'EN';
+      b.setAttribute('aria-label', (lang==='en') ? '日本語に切り替え' : 'Switch to English');
+    });
+  }
+  function init(){
+    var lang = sessionStorage.getItem(KEY) || 'ja';
+    apply(lang);
+    document.querySelectorAll('.lang-toggle').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var cur = sessionStorage.getItem(KEY) || 'ja';
+        var next = (cur==='en') ? 'ja' : 'en';
+        sessionStorage.setItem(KEY, next);
+        apply(next);
+      });
+    });
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body>
+</html>

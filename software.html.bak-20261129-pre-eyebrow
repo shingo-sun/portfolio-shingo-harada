@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="/img/logo.png">
+<title>Software — Shingo Harada / Product Manager / Designer</title>
+<meta name="description" content="原田 晋伍が AI agentic development で構築したソフトウェアプロダクト一覧。ZEKUU PLACE / ZEKUU Super App / Genba Kanri / Talk AI / RESAI。">
+<style>
+/* ── Shared design tokens ───────────────────────────────────── */
+:root{
+  --bg: #FFFFFF;
+  --bg-1: #FBFBFD;
+  --bg-2: #F5F5F7;
+  --bg-3: #EBEBF0;
+  --text: #1D1D1F;
+  --text-dim: #515154;
+  --text-mute: #86868B;
+  --line: rgba(0,0,0,0.08);
+  --line-strong: rgba(0,0,0,0.15);
+  --accent: #FF7A33;
+  --accent-soft: #FFAA66;
+  --accent-glow: rgba(255,122,51,0.18);
+
+  --blob-1: #FF7A33;
+  --blob-2: #E94560;
+  --blob-3: #B147DE;
+  --blob-4: #4A90E2;
+
+  --new-bg: #FF3B30;
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Helvetica Neue", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --container: 1100px;
+  --section-pad: 100px;
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+html,body{ overflow-x:clip; max-width:100vw }
+[hidden]{ display:none !important }
+html{ scroll-behavior:smooth }
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:1rem;
+  line-height:1.6;
+  letter-spacing:-0.005em;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"kern","liga";
+  padding:0 0 env(safe-area-inset-bottom);
+}
+
+.container{ max-width:var(--container); margin:0 auto; padding:0 24px }
+section{ padding: var(--section-pad) 0 }
+a{ color:inherit; text-decoration:none }
+img{ max-width:100%; display:block }
+
+h1,h2,h3{
+  margin:0;
+  font-weight:600;
+  letter-spacing:-0.025em;
+  line-height:1.15;
+  color:var(--text);
+}
+h1{ font-size:clamp(2.5rem,7vw,5rem); letter-spacing:-0.035em; line-height:1.05 }
+h2{ font-size:clamp(2rem,4.5vw,3.25rem); font-weight:600 }
+h3{ font-size:1.375rem; font-weight:600; letter-spacing:-0.02em }
+p{ margin:0 0 1em; color:var(--text-dim); line-height:1.7 }
+strong{ font-weight:600; color:var(--text) }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.6875rem;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:24px; height:1px;
+  background:var(--accent);
+}
+
+/* ── Nav (shared) ───────────────────────────────────────────── */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:14px 24px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid transparent;
+  transition: border-color .3s;
+}
+.nav.scrolled{ border-bottom-color:var(--line) }
+.nav-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  color:var(--text);
+}
+.brand-mark{
+  width:36px; height:36px;
+  border-radius:50%;
+  background:#000000 center/cover no-repeat url("/img/logo.png");
+  display:inline-block;
+  flex-shrink:0;
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.15 }
+.brand-name{ font-size:0.9375rem; font-weight:600; letter-spacing:-0.005em }
+.brand-role{ font-size:0.6875rem; font-weight:500; color:var(--text-mute); letter-spacing:0.04em }
+
+.nav-links{
+  display:flex; gap:32px; align-items:center;
+  font-size:0.9375rem;
+  font-weight:500;
+  color:var(--text-dim);
+}
+.nav-links a{
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-links a:hover{ color:var(--text) }
+
+body[data-page="about"]    .nav-links a[data-page="about"],
+body[data-page="home"]     .nav-links a[data-page="about"],
+body[data-page="software"] .nav-links a[data-page="software"],
+body[data-page="hardware"] .nav-links a[data-page="hardware"],
+body[data-page="philosophy"]  .nav-links a[data-page="philosophy"]{
+  color:var(--text);
+  border-bottom-color:var(--text);
+}
+
+.nav-icon{
+  width:40px; height:40px;
+  border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--text-dim);
+  border:1px solid var(--line);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.nav-icon:hover{ color:var(--accent); border-color:var(--accent); background:var(--bg-1) }
+.nav-social{ display:flex; align-items:center; gap:8px }
+.lang-toggle{ height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--text-dim); font-family:inherit; font-size:0.8125rem; font-weight:600; letter-spacing:0.04em; cursor:pointer; white-space:nowrap; transition: color .2s, border-color .2s, background .2s; -webkit-tap-highlight-color:transparent }
+.lang-toggle:hover{ color:var(--accent); border-color:var(--accent); background:var(--bg-1) }
+
+@media (max-width:767px){
+  .nav{ padding:12px 16px }
+  .nav-inner{ gap:10px }
+  .nav-links{ gap:11px; font-size:0.6875rem; letter-spacing:0 }
+  .brand-text{ display:none }
+  .nav-social{ gap:6px }
+  .nav-social .nav-icon{ display:none }
+  .lang-toggle{ height:32px; padding:0 10px; font-size:0.6875rem }
+}
+
+/* ── Button system ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:0 26px;
+  height:48px;
+  background:var(--accent);
+  color:#FFFFFF;
+  border:none;
+  border-radius:980px;
+  font-family:inherit;
+  font-size:0.9375rem;
+  font-weight:600;
+  letter-spacing:-0.005em;
+  line-height:1;
+  cursor:pointer;
+  text-decoration:none;
+  transition:
+    background-color 240ms cubic-bezier(0.4,0,0.2,1),
+    transform 240ms cubic-bezier(0.4,0,0.2,1),
+    box-shadow 240ms cubic-bezier(0.4,0,0.2,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary:hover{
+  background:var(--accent-soft);
+  transform:translateY(-1px);
+  box-shadow:0 8px 24px -8px var(--accent-glow), 0 0 0 4px var(--accent-glow);
+}
+.btn-primary:active{ transform:translateY(0); transition-duration:80ms }
+.btn-primary .arrow{ width:14px; height:14px; transition: transform 240ms cubic-bezier(0.4,0,0.2,1) }
+.btn-primary:hover .arrow{ transform:translateX(3px) }
+
+.btn-outline{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:0 24px;
+  height:48px;
+  border:1px solid var(--line-strong);
+  border-radius:980px;
+  background:transparent;
+  color:var(--text);
+  font-family:inherit;
+  font-size:0.9375rem;
+  font-weight:500;
+  letter-spacing:-0.005em;
+  cursor:pointer;
+  text-decoration:none;
+  transition: all 240ms cubic-bezier(0.4,0,0.2,1);
+}
+.btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-1px);
+}
+.btn-outline .arrow{ transition: transform 240ms cubic-bezier(0.4,0,0.2,1) }
+.btn-outline:hover .arrow{ transform:translateX(3px) }
+
+.btn-secondary{
+  display:inline-flex; align-items:center; gap:6px;
+  height:48px;
+  font-size:0.9375rem;
+  font-weight:500;
+  color:var(--text-dim);
+  letter-spacing:-0.005em;
+  text-decoration:none;
+  transition:color 200ms ease;
+}
+.btn-secondary:hover{ color:var(--accent) }
+.btn-secondary .arrow{ transition:transform 240ms cubic-bezier(0.4,0,0.2,1) }
+.btn-secondary:hover .arrow{ transform:translateX(4px) }
+
+/* ── Gradient blob ──────────────────────────────────────────── */
+.gradient-blob{
+  position:absolute;
+  width:540px; height:540px;
+  border-radius:48% 52% 60% 40% / 50% 60% 40% 50%;
+  background:
+    radial-gradient(circle at 30% 30%, var(--blob-1) 0%, transparent 45%),
+    radial-gradient(circle at 70% 25%, var(--blob-2) 0%, transparent 50%),
+    radial-gradient(circle at 65% 75%, var(--blob-3) 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, var(--blob-4) 0%, transparent 55%);
+  filter: blur(36px);
+  opacity:0.75;
+  pointer-events:none;
+  animation: blob-morph 14s ease-in-out infinite alternate;
+}
+@keyframes blob-morph{
+  0%   { border-radius:48% 52% 60% 40% / 50% 60% 40% 50%; transform:rotate(0deg) scale(1) }
+  50%  { border-radius:60% 40% 48% 52% / 55% 45% 60% 40%; transform:rotate(8deg) scale(1.04) }
+  100% { border-radius:42% 58% 52% 48% / 60% 40% 55% 45%; transform:rotate(-6deg) scale(0.98) }
+}
+@media (prefers-reduced-motion: reduce){ .gradient-blob{ animation:none } }
+.gradient-blob.small{ width:340px; height:340px }
+.gradient-blob.huge{ width:760px; height:760px }
+.gradient-blob.muted{ opacity:0.55 }
+
+/* ── Sub-page hero (small) ──────────────────────────────────── */
+.page-hero{
+  position:relative;
+  padding: 160px 0 80px;
+  overflow:hidden;
+}
+.page-hero .gradient-blob{
+  z-index:0;
+}
+.page-hero .container{ position:relative; z-index:1 }
+.page-hero h1{
+  font-size:clamp(2.75rem, 8vw, 5.5rem);
+  margin-bottom:24px;
+}
+.page-hero .lead{
+  font-size:1.125rem;
+  color:var(--text-dim);
+  max-width:640px;
+}
+
+/* ── Section header ─────────────────────────────────────────── */
+.sec-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:24px; flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.sec-head-text h2{ margin-bottom:8px }
+.sec-head-text .lead{ font-size:1.0625rem; color:var(--text-dim) }
+.view-all{
+  font-size:0.9375rem; font-weight:500;
+  color:var(--accent);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.view-all .arrow{ transition: transform .25s }
+.view-all:hover .arrow{ transform: translateX(3px) }
+
+/* ── Footer ─────────────────────────────────────────────────── */
+footer{
+  background:var(--bg);
+  color:var(--text-mute);
+  padding:32px 24px 48px;
+  font-size:0.8125rem;
+  border-top:1px solid var(--line);
+}
+.foot-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:16px; flex-wrap:wrap;
+}
+.foot-copy{ display:flex; align-items:center; gap:8px }
+.foot-copy .dot{
+  width:3px; height:3px; border-radius:50%; background:var(--text-mute);
+  display:inline-block;
+}
+.foot-links{ display:flex; gap:20px }
+.foot-links a{ color:var(--text-dim); transition:color .2s }
+.foot-links a:hover{ color:var(--accent) }
+
+/* ── Reveal ────────────────────────────────────────────────── */
+.reveal{
+  opacity:0;
+  transform:translateY(12px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.in{ opacity:1; transform:translateY(0) }
+.reveal-blur{
+  opacity:0;
+  transform:translateY(20px);
+  filter:blur(12px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1),
+              transform .9s cubic-bezier(.2,.7,.2,1),
+              filter .9s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity, transform, filter;
+}
+.reveal-blur.in{ opacity:1; transform:translateY(0); filter:blur(0) }
+@media (prefers-reduced-motion: reduce){
+  .reveal-blur{ opacity:1; transform:none; filter:none; transition:none }
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none }
+  html{ scroll-behavior:auto }
+}
+
+@media (max-width:767px){
+  :root{ --section-pad: 72px }
+  .container{ padding:0 22px }
+  .nav{ padding:12px 18px }
+  footer{ padding:32px 22px 40px }
+  .page-hero{ padding: 130px 0 60px }
+}
+
+
+/* ── Software hero — Naomi-style vibrant gradient ───────────── */
+.projects-hero{
+  padding: 180px 0 100px;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 40%, rgba(255,255,255,0) 100%);
+}
+.projects-hero .gradient-blob.vibrant{
+  position:absolute;
+  top: 50%;
+  right: -120px;
+  transform: translateY(-50%);
+  width: 720px;
+  height: 720px;
+  border-radius: 50% 60% 55% 45% / 55% 45% 60% 50%;
+  background:
+    radial-gradient(circle at 28% 32%, #FF3FA4 0%, transparent 42%),
+    radial-gradient(circle at 70% 22%, #7A2BFF 0%, transparent 48%),
+    radial-gradient(circle at 75% 78%, #3F8BFF 0%, transparent 50%),
+    radial-gradient(circle at 30% 75%, #FFB833 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #FF6B2B 0%, transparent 60%);
+  filter: blur(46px);
+  opacity: 0.95;
+  pointer-events: none;
+  animation: blob-morph-vibrant 18s ease-in-out infinite alternate;
+}
+@keyframes blob-morph-vibrant{
+  0%   { border-radius:50% 60% 55% 45% / 55% 45% 60% 50%; transform: translateY(-50%) rotate(0deg) scale(1) }
+  33%  { border-radius:60% 40% 48% 52% / 55% 45% 60% 40%; transform: translateY(-48%) rotate(12deg) scale(1.08) }
+  66%  { border-radius:42% 58% 52% 48% / 60% 40% 55% 45%; transform: translateY(-52%) rotate(-8deg) scale(0.96) }
+  100% { border-radius:55% 45% 60% 40% / 50% 55% 45% 60%; transform: translateY(-50%) rotate(6deg) scale(1.04) }
+}
+@media (prefers-reduced-motion: reduce){
+  .projects-hero .gradient-blob.vibrant{ animation:none }
+}
+.projects-hero .container{ position:relative; z-index:1 }
+@media (max-width: 900px){
+  .projects-hero{ padding: 140px 0 80px }
+  .projects-hero .gradient-blob.vibrant{
+    width: 520px; height: 520px;
+    right: -180px; opacity: 0.85;
+  }
+}
+@media (max-width: 600px){
+  .projects-hero .gradient-blob.vibrant{
+    width: 420px; height: 420px;
+    top: 100px; right: -140px;
+    transform: none; opacity: 0.8;
+  }
+  @keyframes blob-morph-vibrant{
+    0%   { border-radius:50% 60% 55% 45% / 55% 45% 60% 50%; transform: rotate(0deg) scale(1) }
+    50%  { border-radius:60% 40% 48% 52% / 55% 45% 60% 40%; transform: rotate(10deg) scale(1.06) }
+    100% { border-radius:42% 58% 52% 48% / 60% 40% 55% 45%; transform: rotate(-6deg) scale(0.98) }
+  }
+}
+
+.projects-section{ padding: 80px 0 120px }
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:32px;
+}
+
+.project-card{
+  display:flex; flex-direction:column;
+  gap: 24px;
+  border-radius:32px;
+  padding:36px 32px 32px;
+  text-decoration:none;
+  min-height: 520px;
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 360ms ease;
+  position:relative;
+  overflow:hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.project-card:hover{
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: 0 24px 50px -20px rgba(0,0,0,0.18);
+}
+.project-card:active{
+  transform: scale(0.96);
+  transition: transform 140ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,0.15);
+}
+@media (prefers-reduced-motion: reduce){
+  .project-card,
+  .project-card:hover,
+  .project-card:active{ transform: none; transition: none }
+}
+
+/* Naomi-style: meta on top (fixed height for alignment), mockup at bottom */
+.project-meta{
+  order: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 132px;       /* reserve consistent space so images align across cards */
+}
+.project-mockup{
+  order: 1;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;    /* image sits at card bottom — same Y across all cards */
+  justify-content: center;
+  position: relative;
+}
+
+/* Unified product image frame (4:3, sits in card body) */
+.sw-frame{
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F2F2F4 0%, #E0E0E5 100%);
+  box-shadow: 0 22px 44px -20px rgba(0,0,0,0.26),
+              0 4px 10px -4px rgba(0,0,0,0.08);
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.project-card:hover .sw-frame{ transform: translateY(-4px) scale(1.02) }
+.project-card:active .sw-frame{ transform: scale(0.98); transition: transform 140ms ease }
+.sw-frame img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.sw-frame img.contain{
+  object-fit: contain;
+  object-position: center;
+  background: #FFFFFF;
+}
+.project-desc{
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 96%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-tag{
+  display:inline-block;
+  font-size:0.6875rem;
+  font-weight:600;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--text-mute);
+  margin: 0;
+}
+.project-title{
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-weight:600;
+  letter-spacing:-0.022em;
+  color:var(--text);
+  line-height:1.15;
+  margin: 0;
+}
+
+/* Unified neutral gray card background (matches hardware page) */
+.bg-peach,
+.bg-purple,
+.bg-sky,
+.bg-pink,
+.bg-sage,
+.bg-mustard {
+  background: linear-gradient(135deg, #F2F2F4 0%, #E6E6EA 100%);
+}
+
+@media (max-width: 900px){
+  .projects-grid{ grid-template-columns: 1fr; gap: 20px }
+  .project-card{ min-height: auto; padding: 28px 22px 26px; gap: 18px }
+  .project-title{ font-size: 1.25rem }
+}
+
+
+.gradient-blob.vibrant{ display:none !important }
+/* ── Page-wide fixed background gradient (scroll-persistent, edge-fade) ─── */
+.page-bg{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-bg-blob{
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  background:
+    radial-gradient(60% 50% at 78% 22%, rgba(255,63,164,0.95) 0%, rgba(255,63,164,0) 75%),
+    radial-gradient(55% 50% at 18% 28%, rgba(122,43,255,0.80) 0%, rgba(122,43,255,0) 75%),
+    radial-gradient(60% 55% at 80% 78%, rgba(63,139,255,0.70) 0%, rgba(63,139,255,0) 75%),
+    radial-gradient(55% 55% at 22% 78%, rgba(255,184,51,0.75) 0%, rgba(255,184,51,0) 75%),
+    radial-gradient(70% 60% at 50% 50%, rgba(255,107,43,0.55) 0%, rgba(255,107,43,0) 80%);
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+  animation: page-bg-blob-morph 26s ease-in-out infinite alternate;
+  -webkit-mask-image:
+    radial-gradient(80% 80% at 50% 50%, #000 50%, transparent 100%);
+          mask-image:
+    radial-gradient(80% 80% at 50% 50%, #000 50%, transparent 100%);
+}
+@keyframes page-bg-blob-morph{
+  0%   { transform: rotate(0deg) scale(1)    translate(0, 0) }
+  33%  { transform: rotate(8deg) scale(1.05) translate(2%, -1%) }
+  66%  { transform: rotate(-6deg) scale(0.97) translate(-2%, 2%) }
+  100% { transform: rotate(4deg) scale(1.03) translate(1%, -1%) }
+}
+@media (prefers-reduced-motion: reduce){ .page-bg-blob{ animation:none } }
+@media (max-width: 900px){
+  .page-bg-blob{ opacity: 0.50; filter: blur(70px) }
+}
+@media (max-width: 600px){
+  .page-bg-blob{ opacity: 0.45; filter: blur(60px) }
+}
+
+/* Ensure all section content sits above the fixed bg */
+.nav, header, main, section, footer { position: relative; z-index: 1 }
+
+
+/* ── Text Reveal Animation (GO-style char-by-char rise) ─────── */
+.text-reveal{
+  /* Wrapper: the script will populate it with .text-reveal-line spans */
+  display: block;
+  visibility: hidden;
+}
+.text-reveal.text-reveal-ready{
+  visibility: visible;
+}
+.text-reveal-line{
+  display: block;
+  overflow: hidden;
+  line-height: inherit;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em; /* keep original line spacing */
+}
+.text-reveal-char{
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.text-reveal-char.is-space{ width: 0.25em; pointer-events:none }
+.text-reveal.is-revealed .text-reveal-char{
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce){
+  .text-reveal{ visibility: visible }
+  .text-reveal-char{
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+</style>
+</head>
+<body data-page="software">
+<div class="page-bg" aria-hidden="true"><div class="page-bg-blob"></div></div>
+
+<!-- Nav (shared) -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <div class="brand-name">Shingo Harada</div>
+        <div class="brand-role">Product Manager / Designer</div>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" data-page="about">ABOUT</a>
+      <a href="/philosophy" data-page="philosophy">PHILOSOPHY</a>
+      <a href="/software" data-page="software">SOFTWARE</a>
+      <a href="/hardware" data-page="hardware">HARDWARE</a>
+    </nav>
+    <div class="nav-social">
+      <button class="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+      <a href="https://www.linkedin.com/in/%E6%99%8B%E4%BC%8D-%E5%8E%9F%E7%94%B0-29461b31a/" target="_blank" rel="noopener" class="nav-icon" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+    </a>
+      <a href="https://www.instagram.com/su_nshine9355?utm_source=qr" target="_blank" rel="noopener" class="nav-icon" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    </div>
+  </div>
+</header>
+
+
+
+<!-- Page hero -->
+<section class="page-hero projects-hero">
+  <div class="gradient-blob vibrant" aria-hidden="true"></div>
+  <div class="container">
+    <span class="eyebrow">SOFTWARE</span>
+    <h1 class="reveal-blur">Software Projects</h1>
+    <p class="lead" data-en="From 0→1 new ventures to requirements and production operation.">０→１の新規事業から、要件定義、本番運用まで。</p>
+  </div>
+</section>
+
+<!-- Projects grid -->
+<section class="projects-section">
+  <div class="container">
+    <div class="projects-grid">
+
+      <!-- 1. ZEKUU PLACE -->
+      <a href="https://zekuuplace.com/" target="_blank" rel="noopener" class="project-card bg-peach reveal">
+        <div class="project-meta">
+          <span class="project-tag">Platform / Corporate Site</span>
+          <h3 class="project-title">ZEKUU PLACE</h3>
+          <p class="project-desc" data-en="The official brand site uniting AI products for the real estate and construction industries.">不動産・建設業界向け AI プロダクトを束ねるブランドの公式サイト。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="https://image.thum.io/get/width/1200/https://zekuuplace.com/" alt="ZEKUU PLACE" loading="lazy" onerror="this.style.background='#222'">
+          </div>
+        </div>
+      </a>
+
+      <!-- 1b. Design System -->
+      <a href="https://zekuu-brand-portal.vercel.app/design-system#components" target="_blank" rel="noopener" class="project-card bg-sky reveal">
+        <div class="project-meta">
+          <span class="project-tag">Design System / Brand</span>
+          <h3 class="project-title">Design System</h3>
+          <p class="project-desc" data-en="A design system for construction and real estate products.">建設・不動産プロダクト向けのデザインシステム。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/design-system.png" alt="Design System — ZEKUU PLACE" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. ZEKUU Super App 建設 -->
+      <a href="https://zekuu-for-const-six.vercel.app/" target="_blank" rel="noopener" class="project-card bg-purple reveal">
+        <div class="project-meta">
+          <span class="project-tag">Super App / Construction</span>
+          <h3 class="project-title" data-en="ZEKUU Super App for Construction">ZEKUU Super App for 建設</h3>
+          <p class="project-desc" data-en="AI apps covering construction work, unified into a single super app.">建設業務をカバーする AI アプリ群を 1 つのスーパーアプリに統合。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/zekuu-const.png" alt="ZEKUU Super App 建設" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. ZEKUU Super App 不動産 -->
+      <a href="https://zekuu-for-estate.vercel.app/" target="_blank" rel="noopener" class="project-card bg-sky reveal">
+        <div class="project-meta">
+          <span class="project-tag">Super App / Real Estate</span>
+          <h3 class="project-title" data-en="ZEKUU Super App for Real Estate">ZEKUU Super App for 不動産</h3>
+          <p class="project-desc" data-en="A super app integrating AI tools built for real estate work.">不動産業務に特化した AI アプリ群を統合したスーパーアプリ。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/zekuu-estate.png" alt="ZEKUU Super App 不動産" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. Genba Kanri -->
+      <a href="https://2026-05-03genba-kanri-ai.vercel.app/lp.html" target="_blank" rel="noopener" class="project-card bg-pink reveal">
+        <div class="project-meta">
+          <span class="project-tag">Field Inspection / Construction</span>
+          <h3 class="project-title">Genba Kanri</h3>
+          <p class="project-desc" data-en="Site supervision, completed on your phone. It supports the whole flow — from managing inspection items to auto-generating PDF supervision reports.">現場監理をスマホで完結。検査項目の管理から工事監理報告書の PDF 自動生成までを一気通貫で支援するアプリ。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/genba-kanri.png" alt="Genba Kanri — 現場監理アプリ" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 5. Talk AI -->
+      <a href="https://talk-ai-estate.vercel.app/lp.html" target="_blank" rel="noopener" class="project-card bg-sage reveal">
+        <div class="project-meta">
+          <span class="project-tag">AI Sales Support / End-to-end</span>
+          <h3 class="project-title">Talk AI</h3>
+          <p class="project-desc" data-en="An AI product that supports condominium sales conversations from end to end.">分譲マンション営業の商談を端から端まで支援する AI プロダクト。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/talk-ai.png" alt="Talk AI" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 6. RESAI -->
+      <a href="https://canva.link/xrrj7wxqhru15a2" target="_blank" rel="noopener" class="project-card bg-mustard reveal">
+        <div class="project-meta">
+          <span class="project-tag">AI Assessment / Disaster</span>
+          <h3 class="project-title">RESAI</h3>
+          <p class="project-desc" data-en="A damage-assessment survey system powered by AI.">AI 技術による被害認定調査システム。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img class="contain" src="/img/Resai.png" alt="RESAI — AI技術による被害認定調査システム" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- 7. Life Style Fit (Panasonic) -->
+      <a href="https://sumai.panasonic.jp/life-style-fit/" target="_blank" rel="noopener" class="project-card bg-peach reveal">
+        <div class="project-meta">
+          <span class="project-tag">Service Design / Panasonic</span>
+          <h3 class="project-title">Life Style Fit</h3>
+          <p class="project-desc" data-en="Panasonic's lifestyle-proposal service, suggesting renovation spaces tailored to how residents live.">パナソニックの暮らし提案サービス。住まう人のライフスタイルに合わせたリフォーム空間を提案。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/life-style-fit.jpg" alt="Life Style Fit — Panasonic" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- Archi-spec -->
+      <a href="https://www2.panasonic.biz/jp/archi/concept/" target="_blank" rel="noopener" class="project-card bg-peach reveal">
+        <div class="project-meta">
+          <span class="project-tag">Promotion / Building Materials</span>
+          <h3 class="project-title">Archi-spec</h3>
+          <p class="project-desc" data-en="Promotion for housing equipment and building materials, pairing strong design with high functionality.">デザイン性と高い機能性を両立させた住宅設備・建材プロモーション。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/archi-spec.png" alt="Archi-spec — Panasonic" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+      <!-- DESIGN LAB -->
+      <a href="https://design-lab-v2.vercel.app/" target="_blank" rel="noopener" class="project-card bg-sky reveal">
+        <div class="project-meta">
+          <span class="project-tag">Design / Method</span>
+          <h3 class="project-title">DESIGN LAB</h3>
+          <p class="project-desc" data-en="Design methods honed in the field, systematized — the principles and process that lead to UI/UX people can use without thinking.">現場で磨いた UI/UX デザインの手法を体系化。無意識に使える体験を導く、原則とプロセス。</p>
+        </div>
+        <div class="project-mockup">
+          <div class="sw-frame">
+            <img src="/img/design-lab.png" alt="DESIGN LAB" loading="lazy">
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="foot-inner">
+    <span class="foot-copy">© 2026 Shingo Harada</span>
+    <div class="foot-links">
+      <a href="mailto:hs.project001@gmail.com">hs.project001@gmail.com</a>
+      <a href="https://www.linkedin.com/in/%E6%99%8B%E4%BC%8D-%E5%8E%9F%E7%94%B0-29461b31a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/su_nshine9355?utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 12) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal, .reveal-blur').forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-blur').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+
+<script>
+/* Text reveal (GO-style): split target text into chars, stagger animation on scroll */
+(function(){
+  function splitTextReveal(el){
+    var html = el.innerHTML;
+    var lines = html.split(/<br\s*\/?>/i);
+    el.innerHTML = '';
+    var globalIndex = 0;
+    lines.forEach(function(lineHtml){
+      var line = document.createElement('span');
+      line.className = 'text-reveal-line';
+      // Strip HTML tags (keep text content only — these targets are plain text only)
+      var tmp = document.createElement('div');
+      tmp.innerHTML = lineHtml;
+      var text = tmp.textContent;
+      [].forEach.call(text, function(ch){
+        var span = document.createElement('span');
+        span.className = 'text-reveal-char';
+        if(ch === ' '){
+          span.classList.add('is-space');
+          span.innerHTML = '&nbsp;';
+        } else {
+          span.textContent = ch;
+        }
+        span.style.transitionDelay = (globalIndex * 24) + 'ms';
+        line.appendChild(span);
+        globalIndex++;
+      });
+      el.appendChild(line);
+    });
+    el.classList.add('text-reveal-ready');
+  }
+  function init(){
+    var targets = document.querySelectorAll('.text-reveal');
+    if(!targets.length) return;
+    targets.forEach(splitTextReveal);
+    if(!('IntersectionObserver' in window)){
+      targets.forEach(function(t){ t.classList.add('is-revealed'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+/* Language toggle (JA/EN) */
+(function(){
+  var KEY='site-lang';
+  function apply(lang){
+    document.documentElement.setAttribute('lang', lang==='en' ? 'en' : 'ja');
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      if(el.getAttribute('data-ja')===null){ el.setAttribute('data-ja', el.innerHTML); }
+      el.innerHTML = (lang==='en') ? el.getAttribute('data-en') : el.getAttribute('data-ja');
+    });
+    document.querySelectorAll('.lang-toggle').forEach(function(b){
+      b.textContent = (lang==='en') ? '日本語' : 'EN';
+      b.setAttribute('aria-label', (lang==='en') ? '日本語に切り替え' : 'Switch to English');
+    });
+  }
+  function init(){
+    var lang = sessionStorage.getItem(KEY) || 'ja';
+    apply(lang);
+    document.querySelectorAll('.lang-toggle').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var cur = sessionStorage.getItem(KEY) || 'ja';
+        var next = (cur==='en') ? 'ja' : 'en';
+        sessionStorage.setItem(KEY, next);
+        apply(next);
+      });
+    });
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/projects", "destination": "/software", "permanent": true },
+    { "source": "/projects.html", "destination": "/software", "permanent": true },
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/", "permanent": true },
+    { "source": "/contact", "destination": "/philosophy", "permanent": true },
+    { "source": "/contact.html", "destination": "/philosophy", "permanent": true },
+    { "source": "/cases/genba-agent", "destination": "/software", "permanent": true },
+    { "source": "/cases/genba-agent.html", "destination": "/software", "permanent": true }
+  ]
+}
